@@ -63,6 +63,6 @@ Historique : première comparaison complète acceptée ; aucune correction visue
 
 ## Limites et suite
 
-Le projet Supabase SONARGES n'existe pas encore. Le parcours Auth et les écritures sur ce futur projet devront être validés après sa création ; les tests actuels vérifient le contrat SDK et le SQL localement. Aucun push GitHub ni déploiement n'est réalisé à cette étape.
+Le projet Supabase SONARGES n'existe pas encore. Le parcours Auth et les écritures sur ce futur projet devront être validés après sa création ; les tests actuels vérifient le contrat SDK et le SQL localement. Lors de ce contrôle initial, aucun push GitHub ni déploiement n'avait encore été réalisé. Le dépôt cible est désormais documenté dans le README.
 
 Le dessin de la référence est conservé, y compris les petits textes secondaires. Aucun travail de refonte n'a été ajouté. Les données QA restent séparées de la base de l'aperçu utilisateur.

@@ -50,9 +50,9 @@ Aucun projet Supabase SONARGES n'est encore créé ou connecté. Les fichiers su
 
 Ne jamais placer de clé `secret`/`service_role` ni de mot de passe PostgreSQL dans le frontend. Le build refuse les clés privilégiées. Les accès reposent sur les memberships, les politiques RLS et les fonctions SQL contrôlant le rôle. Les migrations ne créent ni utilisateur Auth ni campagne.
 
-## GitHub et déploiement ultérieurs
+## GitHub et déploiement
 
-Le projet est indépendant de TBS. Le dépôt Git local est prêt ; aucun dépôt distant ni déploiement SONARGES n'est créé à cette étape. Créer ensuite un dépôt GitHub privé, y ajouter ce projet et le relier au futur hébergement.
+Dépôt GitHub : [sdmimouni-prog/sonarges-bo](https://github.com/sdmimouni-prog/sonarges-bo), branche `main`. Le projet est indépendant de TBS. Le déploiement SONARGES et la connexion au projet Supabase dédié restent à réaliser.
 
 `vercel.json` est conservé pour un éventuel déploiement Vercel : commande `npm run build`, sortie `dist`. Configurer `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` et `PORTAL_CLIENT_ID=sonarges` dans l'environnement du build. Le build de production exige Supabase. `build:local` est réservé à la vérification locale et interdit sur Vercel.
 
