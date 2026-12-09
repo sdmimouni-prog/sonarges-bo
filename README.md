@@ -64,9 +64,9 @@ Ne jamais placer de clé `secret`/`service_role` ni de mot de passe PostgreSQL d
 
 ## GitHub et déploiement
 
-Dépôt GitHub : [sdmimouni-prog/sonarges-bo](https://github.com/sdmimouni-prog/sonarges-bo), branche `main`. Le projet est indépendant de TBS. Le projet Supabase est connecté en local. Le déploiement SONARGES reste à réaliser.
+Dépôt GitHub : [sdmimouni-prog/sonarges-bo](https://github.com/sdmimouni-prog/sonarges-bo), branche `main`. Le projet est indépendant de TBS. Le portail est déployé en production sur [sonarges-bo-opal.vercel.app](https://sonarges-bo-opal.vercel.app/) et utilise le même projet Supabase que l’aperçu connecté. Le dashboard et le backoffice exigent une connexion. Les trois variables publiques du build sont configurées dans Vercel pour Production et Preview ; `.env.local` reste exclu de Git.
 
-`vercel.json` est conservé pour un éventuel déploiement Vercel : commande `npm run build`, sortie `dist`. Configurer `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` et `PORTAL_CLIENT_ID=sonarges` dans l'environnement du build. Le build de production exige Supabase. `build:local` est réservé à la vérification locale et interdit sur Vercel.
+`vercel.json` configure le déploiement Vercel : commande `npm run build`, sortie `dist`. Configurer `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` et `PORTAL_CLIENT_ID=sonarges` dans l'environnement du build. Le build de production exige Supabase. `build:local` est réservé à la vérification locale et interdit sur Vercel.
 
 ## Vérifications
 
