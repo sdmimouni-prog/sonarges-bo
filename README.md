@@ -41,7 +41,7 @@ La configuration publique est enregistrée dans `.env.local`, exclu de Git. Pour
 npm run dev:supabase
 ```
 
-L'accès au backoffice redirige vers la connexion Supabase. Le premier compte Auth et son membership administrateur restent à activer ; la vérification d'une sauvegarde avec ce compte doit être effectuée après cette activation. Aucune campagne de démonstration n'a été importée dans Supabase.
+L'accès au backoffice redirige vers la connexion Supabase. Le premier compte Auth a été créé et confirmé par son titulaire, puis rattaché à SONARGES avec le rôle administrateur. La lecture, la création, la modification, l'historique, le refus d'une modification périmée et l'archivage ont été vérifiés dans Supabase avec ce rôle, dans une transaction annulée à la fin. Aucune campagne de test ne subsiste ; aucune démonstration n'a été importée. Le mot de passe du compte est saisi uniquement par son titulaire.
 
 ### Recréer la configuration sur une nouvelle base
 
