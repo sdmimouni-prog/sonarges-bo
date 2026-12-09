@@ -31,11 +31,23 @@ Le serveur local écoute uniquement sur cet ordinateur. La connexion est désact
 
 Les graphiques quotidiens et les audiences ne sont pas inventés à partir des totaux saisis. Ils affichent un état d'attente si les détails sont absents. Les rubriques Influence, SMS, WhatsApp et Emailing sont conservées comme dans la référence ; elles n'ont pas de formulaire de saisie dans cette version. Les API publicitaires ne sont pas connectées.
 
-## Préparer Supabase
+## Supabase
 
-Aucun projet Supabase SONARGES n'est encore créé ou connecté. Les fichiers suivants sont prêts pour une **base dédiée neuve**. Ils ne doivent pas être exécutés sur la base TBS.
+Le portail local est connecté au projet dédié **sonarges-backoffice-ads** (`dxihmrddbxgnodhpyupd`). Le 9 décembre 2026, les quatre migrations ci-dessous ont été appliquées dans une transaction via le SQL Editor. Les cinq tables `portal_*` sont présentes avec RLS activé. Les inscriptions publiques et connexions anonymes sont désactivées. Les accès API aux campagnes, aux memberships et à la fonction de liste sont refusés sans session utilisateur.
 
-1. Créer un projet Supabase dédié à SONARGES.
+La configuration publique est enregistrée dans `.env.local`, exclu de Git. Pour lancer cet aperçu connecté :
+
+```sh
+npm run dev:supabase
+```
+
+L'accès au backoffice redirige vers la connexion Supabase. Le premier compte Auth et son membership administrateur restent à activer ; la vérification d'une sauvegarde avec ce compte doit être effectuée après cette activation. Aucune campagne de démonstration n'a été importée dans Supabase.
+
+### Recréer la configuration sur une nouvelle base
+
+Les étapes suivantes servent uniquement à une **base dédiée neuve**. Ne pas réexécuter les migrations sur la base SONARGES déjà installée, ni sur TBS. L'installation actuelle a été réalisée via le SQL Editor, sans journal de migrations CLI.
+
+1. Créer un projet Supabase dédié.
 2. Appliquer les migrations dans cet ordre :
 
    - `supabase/migrations/202610040001_portal.sql`
@@ -52,7 +64,7 @@ Ne jamais placer de clé `secret`/`service_role` ni de mot de passe PostgreSQL d
 
 ## GitHub et déploiement
 
-Dépôt GitHub : [sdmimouni-prog/sonarges-bo](https://github.com/sdmimouni-prog/sonarges-bo), branche `main`. Le projet est indépendant de TBS. Le déploiement SONARGES et la connexion au projet Supabase dédié restent à réaliser.
+Dépôt GitHub : [sdmimouni-prog/sonarges-bo](https://github.com/sdmimouni-prog/sonarges-bo), branche `main`. Le projet est indépendant de TBS. Le projet Supabase est connecté en local. Le déploiement SONARGES reste à réaliser.
 
 `vercel.json` est conservé pour un éventuel déploiement Vercel : commande `npm run build`, sortie `dist`. Configurer `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` et `PORTAL_CLIENT_ID=sonarges` dans l'environnement du build. Le build de production exige Supabase. `build:local` est réservé à la vérification locale et interdit sur Vercel.
 
